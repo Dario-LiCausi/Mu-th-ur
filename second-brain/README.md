@@ -40,7 +40,7 @@ Build the images from `worker/` (`Dockerfile`, `Dockerfile.library`). Cron examp
 ```bash
 for d in nudge video-notes library watch; do (cd $d && BRAIN_HOME=/tmp/sb python3 -m unittest discover -p 'test_*.py'); done
 ```
-77 tests; they use fake Docker and fake model commands, so no containers or models are needed.
+78 tests; they use fake Docker and fake model commands, so no containers or models are needed.
 
 ## Honest status
 This is a working personal system, extracted from a larger private one. The Telegram relay with approval codes and the inbox commands are not included yet.

@@ -186,7 +186,7 @@ CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
 
 
 def over_budget():
-    now = time.strftime("%H:%M")
+    now = os.environ.get("OCR_NOW") or time.strftime("%H:%M")  # OCR_NOW: fixed clock for tests
     return OCR_UNTIL <= now < "12:00"
 
 

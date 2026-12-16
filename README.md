@@ -6,7 +6,7 @@ Everything here is documentation and sanitised example scripts. No secrets, addr
 
 > **How this was made.** I designed and operate the system. The scripts and documents were written with AI coding agents
 > (Claude Code, OpenCode, Codex) under my direction, and checked by a second, independent agent plus automated tests.
-> I am learning to read and change the code myself. (Owner: edit this paragraph to your own words.)
+> I am learning to read and change the code myself.
 
 ## What is in it
 | Part | What | Where |
@@ -17,7 +17,7 @@ Everything here is documentation and sanitised example scripts. No secrets, addr
 | Vetting workflow | How third-party code is checked by several agents before anything is installed | `docs/vetting-workflow.md` |
 | Lessons learned | Real mistakes and how they were fixed | `docs/lessons-learned.md` |
 | Example scripts | Health check (with a test for its backup alarm), layered read-only mount, vetting scan, hook and skill scanners, a controlled door to a file server | `scripts/` |
-| **Second brain** | A Telegram-first assistant: nudges, video notes, a searchable library (77 tests) | `second-brain/` |
+| **Second brain** | A Telegram-first assistant: nudges, video notes, a searchable library (78 tests) | `second-brain/` |
 
 ## Design principles
 1. **Humans approve what matters.** Installs, deletions, publishing and anything irreversible need a yes.

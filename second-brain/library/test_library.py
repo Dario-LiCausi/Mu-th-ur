@@ -33,7 +33,8 @@ class Lib(unittest.TestCase):
         self.fake = d / "fakedocker"; self.fake.write_text(FAKE); self.fake.chmod(0o755)
         self.log = d / "calls.log"; self.fx = d / "fx.json"
         self.env = {**os.environ, "LIB_DIR": str(self.lib), "LIB_DB": str(d / "index.db"), "LIB_DOCKER": str(self.fake),
-                    "FAKE_LOG": str(self.log), "FAKE_FIXTURES": str(self.fx)}
+                    "FAKE_LOG": str(self.log), "FAKE_FIXTURES": str(self.fx),
+                    "OCR_UNTIL": "06:30", "OCR_NOW": "03:30"}  # fixed clock: results must not depend on the time of day
 
     def tearDown(self):
         self.t.cleanup()
@@ -196,6 +197,14 @@ class Ocr(Lib):
         self.env["OCR_UNTIL"] = "23:59"
         self.assertIn("ocr: scan", self.lib_run("ocr")[1])
         self.assertGreater(len(self.calls()), n)
+
+    def test_ocr_time_window(self):
+        self.scan()
+        for now in ("06:30", "11:59"):
+            self.env["OCR_NOW"] = now
+            self.assertIn("paused", self.lib_run("ocr")[1], now)
+        self.env["OCR_NOW"] = "12:00"
+        self.assertIn("ocr: scan", self.lib_run("ocr")[1])
 
     def test_failed_pages_are_not_final(self):
         self.add("scan.pdf")
